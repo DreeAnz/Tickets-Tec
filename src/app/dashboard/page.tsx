@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import Link from "next/link";
-import { requireProfile } from "@/lib/auth";
+import { esGestor, esStaff, requireProfile } from "@/lib/auth";
 import { cerrarSesion } from "@/app/actions/auth";
 import styles from "./dashboard.module.css";
 
@@ -42,12 +42,14 @@ async function Dashboard() {
   // petición real, donde Date.now() es estable.
   await connection();
   const profile = await requireProfile();
+  const puedeGestionar = esStaff(profile);
+  const puedeVerMetricas = esGestor(profile);
 
   return (
     <main className={styles.main}>
       <header className={styles.header}>
         <div>
-          <span className={styles.badge}>Sesión activa · FASE 3</span>
+          <span className={styles.badge}>Sesión activa · FASE 6</span>
           <h1>Hola, {profile.nombreCompleto}</h1>
           <p className={styles.email}>{profile.email}</p>
         </div>
@@ -105,9 +107,34 @@ async function Dashboard() {
               ✅ Políticas RLS activas en tablas públicas (perímetro PostgREST)
             </li>
             <li>
-              🚧 Módulo de tickets (FASE 4): próximamente disponible
+              ✅ Portal del solicitante (FASE 4): levantamiento y seguimiento
+              de tickets
+            </li>
+            <li>
+              ✅ Consola SPOC (FASE 5): asignación, estados y auditoría ITIL
+            </li>
+            <li>
+              ✅ Dashboard ejecutivo (FASE 6): CSAT, cumplimiento SLA y MTTR
             </li>
           </ul>
+          <div className={styles.acciones}>
+            {puedeVerMetricas && (
+              <Link href="/admin" className={styles.primario}>
+                Dashboard ejecutivo
+              </Link>
+            )}
+            {puedeGestionar && (
+              <Link href="/gestion" className={styles.primario}>
+                Ir a la consola
+              </Link>
+            )}
+            <Link href="/tickets/nuevo" className={styles.primario}>
+              Levantar ticket
+            </Link>
+            <Link href="/tickets" className={styles.link}>
+              Mis solicitudes →
+            </Link>
+          </div>
           <Link href="/" className={styles.link}>
             ← Volver al inicio
           </Link>

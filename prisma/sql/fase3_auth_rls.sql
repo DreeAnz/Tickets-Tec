@@ -43,10 +43,9 @@ BEGIN
   -- Rol por defecto: Solicitante
   SELECT id INTO v_role_id FROM public.roles WHERE nombre = 'Solicitante' LIMIT 1;
 
-  INSERT INTO public.users (auth_id, email, nombre_completo, role_id)
-  VALUES (NEW.id, v_email, v_nombre_completo, v_role_id)
-  ON CONFLICT (auth_id) DO NOTHING
-  ON CONFLICT (email) DO NOTHING;
+  INSERT INTO public.users (id, auth_id, email, nombre_completo, role_id, updated_at)
+  VALUES (gen_random_uuid(), NEW.id, v_email, v_nombre_completo, v_role_id, now())
+  ON CONFLICT DO NOTHING;
 
   RETURN NEW;
 END;
@@ -87,15 +86,16 @@ BEGIN
 
   IF v_existe IS NULL THEN
     -- Usuario creado antes de instalar el trigger: se reincorpora aquí.
-    INSERT INTO public.users (auth_id, email, nombre_completo, role_id)
+    INSERT INTO public.users (id, auth_id, email, nombre_completo, role_id, updated_at)
     VALUES (
+      gen_random_uuid(),
       NEW.id,
       v_email,
       LEFT(v_nombre, 200),
-      (SELECT id FROM public.roles WHERE nombre = 'Solicitante' LIMIT 1)
+      (SELECT id FROM public.roles WHERE nombre = 'Solicitante' LIMIT 1),
+      now()
     )
-    ON CONFLICT (auth_id) DO NOTHING
-    ON CONFLICT (email) DO NOTHING;
+    ON CONFLICT DO NOTHING;
     RETURN NEW;
   END IF;
 

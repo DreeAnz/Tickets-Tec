@@ -12,6 +12,12 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Scripts de diagnóstico locales:
+    "inspect-tables.js",
+    "test-*.js",
+    "test-*.ts",
+    "*.tmp.ts",
+    "backup/**",
   ]),
 ]);
 

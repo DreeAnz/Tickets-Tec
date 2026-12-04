@@ -1,10 +1,10 @@
 -- =====================================================================
--- FASE 2: Triggers para generaci�n de folio, matriz SLA e impacto/urgencia
+-- FASE 2: Triggers para generación de folio, matriz SLA e impacto/urgencia
 -- Ejecutable en SQL Editor de Supabase. Idempotente.
 -- =====================================================================
 
 -- =========================
--- 1) Funci�n: generar folio
+-- 1) Función: generar folio
 -- =========================
 CREATE OR REPLACE FUNCTION public.trg_generar_folio()
 RETURNS TRIGGER
@@ -40,7 +40,7 @@ END;
 $$;
 
 -- =========================
--- 2) Funci�n: calcular SLA por matriz urgencia/impacto
+-- 2) Función: calcular SLA por matriz urgencia/impacto
 -- =========================
 CREATE OR REPLACE FUNCTION public.trg_calcular_sla()
 RETURNS TRIGGER
@@ -59,7 +59,7 @@ BEGIN
   v_imp := upper(NEW.impacto::text);
 
   IF v_urg = 'ALTA' AND v_imp = 'ALTO' THEN
-    v_prioridad := 'Cr�tica';
+    v_prioridad := 'Crítica';
   ELSIF v_urg = 'ALTA' AND v_imp = 'MEDIO' THEN
     v_prioridad := 'Alta';
   ELSIF v_urg = 'ALTA' AND v_imp = 'BAJO' THEN

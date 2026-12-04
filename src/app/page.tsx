@@ -25,8 +25,7 @@ export default function Home() {
         </div>
 
         <p className={styles.fase}>
-          Fase 3 — Autenticación, Supabase Auth y RLS · Portal Solicitante
-          disponible en Fase 4
+          Fase 6 — Evaluación CSAT y dashboard ejecutivo
         </p>
       </main>
     </div>
